@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сверка · Отчёт по оплатам</title>
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="style.css">
+<script defer src="../shared/money.js"></script><script defer src="core.js"></script><script defer src="app.js"></script>
+</head><body>
+<nav><a href="../index.html">← Все проекты</a><span id="source">Демонстрационные данные</span></nav>
+<main><header><div><h1>Сверка оплат</h1><p>Счета и поступления в одном отчёте</p></div>
+<div class="actions"><button id="demo">Пример</button><button id="import" class="primary" aria-expanded="false" aria-controls="upload">↑ Загрузить CSV</button></div></header>
+<form id="upload" class="sheet" hidden>
+<div class="files">
+<label>Счета<input id="invoices" type="file" accept=".csv,text/csv" required><a href="examples/invoices.csv" download>Шаблон счетов</a></label>
+<label>Платежи<input id="payments" type="file" accept=".csv,text/csv" required><a href="examples/payments.csv" download>Шаблон платежей</a></label>
+<button class="primary" id="submit">Сверить</button></div>
+<p>UTF-8, разделитель «;», до 2 МБ на файл. Файлы обрабатываются в браузере.</p>
+<p id="error" class="error" role="alert"></p></form>
+<div id="stats"></div>
+<section class="sheet" id="report">
+<div class="row"><div class="actions">
+<input id="search" aria-label="Поиск по номеру" placeholder="Найти счёт">
+<select id="status" aria-label="Статус"><option value="">Все статусы</option><option value="problem">Расхождения</option></select>
+</div><button id="export">Скачать CSV ↓</button></div>
+<div class="scroll"><table><thead><tr><th>Счёт</th><th>Выставлено</th><th>Получено</th><th>Остаток</th><th>Статус</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div class="row foot"><span id="count" role="status"></span><div class="actions"><button id="prev" aria-label="Предыдущая страница">←</button><button id="next" aria-label="Следующая страница">→</button></div></div>
+</section>
+<small>Итоги рассчитаны по всем данным. В CSV попадут все строки выборки. Отрицательный остаток означает излишек или платёж без счёта.</small>
+</main></body></html>
