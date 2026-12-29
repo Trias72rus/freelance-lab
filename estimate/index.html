@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Смета · Конструктор предложений</title>
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="style.css">
+<script defer src="../shared/money.js"></script><script defer src="app.js"></script>
+</head><body>
+<nav><a href="../index.html">← Все проекты</a><span id="state" role="status">Демонстрационные данные</span></nav>
+<main><header><div><h1>Смета</h1><p>Составьте предложение для заказчика</p></div>
+<div class="actions"><button id="reset">Новая смета</button><button id="print" class="primary">Печать / PDF ↗</button></div></header>
+<section class="sheet" id="editor">
+<div class="meta"><label>Исполнитель<input maxlength="80" id="vendor"></label><label>Заказчик<input id="client" maxlength="80"></label><label>Номер<input id="number" maxlength="22"></label><label>Дата<input type="date" id="date"></label></div>
+<div class="item heading"><span>Наименование</span><span>Кол-во</span><span>Цена, ₽</span><span>Сумма</span></div>
+<div id="items"></div>
+<button id="add">＋ Добавить позицию</button>
+<div class="summary"><label>Примечание<textarea id="note" rows="4" maxlength="600"></textarea></label>
+<div><div class="row">Стоимость <b id="subtotal"></b></div>
+<div class="row"><label>Скидка, % <input inputmode="decimal" id="discount" maxlength="6"></label><b id="saving"></b></div>
+<div class="row total">Итого <b id="total" aria-live="polite"></b></div></div></div>
+<p class="error" id="error" role="alert"></p>
+</section>
+<small>Один черновик хранится в этом браузере. Для PDF выберите «Сохранить как PDF» в окне печати.</small>
+</main><article id="paper"></article>
+<template id="line"><div class="item">
+<label>Наименование<input data-key="title" maxlength="120" placeholder="Например, монтаж"></label>
+<label>Кол-во<input data-key="qty" maxlength="14" inputmode="decimal"></label>
+<label>Цена, ₽<input data-key="price" maxlength="14" inputmode="decimal"></label>
+<strong></strong><button title="Удалить позицию" aria-label="Удалить позицию">×</button></div></template>
+</body></html>
