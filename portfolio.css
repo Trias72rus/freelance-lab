@@ -1,0 +1,32 @@
+body{background:#f9f9f6;--ink:#172624}
+nav strong{display:flex;align-items:center;gap:12px}
+i{display:inline-block;width:25px;height:25px;border-radius:50% 50% 0;background:#146554;position:relative;transform:rotate(-15deg)}
+i:after{content:"";position:absolute;background:#d7f49d;width:10px;height:10px;bottom:0;right:0}
+header{margin:clamp(36px,6vw,84px) 0 42px;align-items:end}
+header p{max-width:380px;font-size:17px;margin-bottom:4px}
+h1{font-size:clamp(38px,5.3vw,72px);line-height:1.04}
+h1 span{color:#16846b}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.projects a{border:1px solid #dfe4df;background:white;border-radius:22px;overflow:hidden;text-decoration:none;transition:box-shadow .25s}
+.projects a:hover{box-shadow:0 12px 30px #002c2615}
+section{padding:24px 28px 30px}
+section p{font-size:16px}
+h2{display:flex;justify-content:space-between;font-size:clamp(21px,2.1vw,28px)}
+h2 span{color:#146554}
+.preview{display:grid;place-items:center;min-height:290px;overflow:hidden;padding:32px 0}
+.green{background:repeating-linear-gradient(130deg,#ffffff10 0 1px,transparent 1px 18px),#135747}
+.blue{background:radial-gradient(#ffffff25 1px,transparent 1.5px) 0 0/14px 14px,#424ba7}
+.page{width:78%;max-width:365px;background:white;border-radius:13px;font-size:14px;box-shadow:0 18px 34px #001a2840;padding:20px;transform:rotate(-4deg);transition:transform .35s}
+.blue .page{transform:rotate(3deg)}
+a:hover .page,a:focus-visible .page{transform:rotate(0) scale(1.035)}
+.row{font-size:19px;letter-spacing:-.03em;margin-bottom:12px}
+.green .row span{font-size:14px;color:var(--accent)}
+.item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #eee}
+.sum{padding:10px;background:#dff5e8;border-radius:6px;color:#0f654c}
+.bar{margin:18px 0;height:9px;border-radius:6px;background:linear-gradient(to right,#515ad9 0 67%,#eaebfa 67%)}
+em{font-style:normal;font-size:12px;border-radius:18px;background:#dff5e8;color:#146554;text-align:center;padding:3px 4px;min-width:85px}
+.item:nth-last-child(2) em{background:#fff1cf;color:#90571a}
+.item:last-child em{background:#ffe5ea;color:#a4354b}
+@media(max-width:850px){.projects{grid-template-columns:1fr}header p{max-width:550px}}
+@media(max-width:520px){.page{width:88%;padding:14px;font-size:12px}.row{font-size:16px;gap:4px}.preview{min-height:240px}section{padding:20px}nav span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.page{transition:none!important}}
