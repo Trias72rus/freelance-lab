@@ -1,0 +1,66 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<title>Проверка интерфейсов</title>
+<h1>Проверка интерфейсов</h1>
+<p>Запускайте только на отдельном тестовом адресе без сохранённого черновика.</p>
+<button id="start">Запустить</button>
+<pre id="log"></pre>
+<iframe title="Проверяемая страница" width="390" height="760"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+const log = document.querySelector('#log');
+const get = id => frame.contentDocument.getElementById(id);
+function check(ok,label) {
+  if (!ok) throw new Error(label);
+  log.textContent += '✓ ' + label + '\n';
+}
+async function openPage(name) {
+  await new Promise(resolve => {
+    frame.onload = resolve;
+    frame.src = '../'+name+'index.html';
+  });
+  const doc = frame.contentDocument.documentElement;
+  check(doc.scrollWidth <= doc.clientWidth, 'Ширина 390 px — '+frame.contentDocument.title);
+}
+document.querySelector('#start').onclick = async function() {
+  const key = 'freelance.estimate.v1';
+  if (location.protocol === 'file:' || localStorage.getItem(key) !== null) {
+    log.textContent = 'Нужен чистый тестовый адрес HTTP без черновика.';
+    return;
+  }
+  this.disabled = true;
+  log.textContent = '';
+  try {
+    await openPage('');
+    await openPage('estimate/');
+    const total = () => get('total').textContent.replace(/\D/g,'');
+    check(total()==='3581500','Пример сметы');
+    get('discount').value = '0';
+    get('discount').dispatchEvent(new Event('input'));
+    check(total()==='3770000','Изменение скидки');
+    await openPage('estimate/');
+    check(total()==='3770000','Восстановление черновика');
+    get('add').click();
+    check(get('items').children.length===4,'Новая позиция');
+    get('items').lastElementChild.querySelector('button').click();
+    frame.contentWindow.dispatchEvent(new Event('beforeprint'));
+    check(get('paper').querySelectorAll('tbody tr').length===3,'Три позиции в макете печати');
+    await openPage('reconcile/');
+    check(get('rows').children.length===7,'Пример сверки');
+    get('status').value='problem';
+    get('status').dispatchEvent(new Event('change'));
+    check(get('rows').children.length===4,'Фильтр расхождений');
+    get('import').click();
+    for (const [id,data] of [['invoices','invoice;amount\nTEST;13'],['payments','payment_id;invoice;amount\nP;TEST;10']]) {
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([data],id+'.csv'));
+      get(id).files=transfer.files;
+    }
+    get('submit').click();
+    for(let i=0;i<100 && get('submit').disabled;i++) await new Promise(r=>setTimeout(r,20));
+    check(get('rows').children.length===1 && get('rows').textContent.includes('Частично') &&
+      get('rows').textContent.includes('TEST'),'Импорт двух файлов');
+    log.textContent+='OK';
+  } catch(e) {log.textContent += 'Ошибка: '+e.message;}
+  finally {localStorage.removeItem(key);this.disabled=false;}
+};
+</script></html>
